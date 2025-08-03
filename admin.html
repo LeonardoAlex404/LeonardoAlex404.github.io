@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Composting - Administración</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="admin-page">
+  <header>
+    <nav>
+      <div class="logo">
+        <img src="img/logo.png" alt="Composting">
+        <h1>Composting Admin</h1>
+      </div>
+      <ul class="nav-links">
+        <li><a href="index.html">Volver al sitio</a></li>
+        <li><a href="#" id="logout">Cerrar Sesión</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="admin-container">
+    <aside class="admin-sidebar">
+      <ul>
+        <li class="active"><a href="#dashboard"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+        <li><a href="#products"><i class="fas fa-box-open"></i> Productos</a></li>
+        <li><a href="#orders"><i class="fas fa-shopping-cart"></i> Pedidos</a></li>
+        <li><a href="#users"><i class="fas fa-users"></i> Usuarios</a></li>
+        <li><a href="#settings"><i class="fas fa-cog"></i> Configuración</a></li>
+      </ul>
+    </aside>
+
+    <main class="admin-content">
+      <section id="dashboard" class="admin-section">
+        <h2>Resumen General</h2>
+        <div class="admin-stats">
+          <div class="stat-card">
+            <h3>Ventas Hoy</h3>
+            <p>$5,420 MXN</p>
+          </div>
+          <div class="stat-card">
+            <h3>Pedidos Nuevos</h3>
+            <p>12</p>
+          </div>
+          <div class="stat-card">
+            <h3>Productos</h3>
+            <p>8</p>
+          </div>
+          <div class="stat-card">
+            <h3>Usuarios</h3>
+            <p>143</p>
+          </div>
+        </div>
+
+        <div class="recent-orders">
+          <h3>Pedidos Recientes</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Cliente</th>
+                <th>Productos</th>
+                <th>Total</th>
+                <th>Estado</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- Pedidos recientes -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="products" class="admin-section hidden">
+        <div class="section-header">
+          <h2>Gestión de Productos</h2>
+          <button class="btn-primary" id="addProductBtn">
+            <i class="fas fa-plus"></i> Agregar Producto
+          </button>
+        </div>
+
+        <div class="product-table">
+          <table>
+            <thead>
+              <tr>
+                <th>Imagen</th>
+                <th>Nombre</th>
+                <th>Precio</th>
+                <th>Stock</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- Lista de productos -->
+            </tbody>
+          </table>
+        </div>
+
+        <div id="productModal" class="modal hidden">
+          <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h3 id="modalTitle">Agregar Nuevo Producto</h3>
+            <form id="productForm">
+              <input type="hidden" id="productId">
+              <div class="form-group">
+                <label for="productName">Nombre del Producto</label>
+                <input type="text" id="productName" required>
+              </div>
+              <div class="form-group">
+                <label for="productPrice">Precio (MXN)</label>
+                <input type="number" id="productPrice" step="0.01" required>
+              </div>
+              <div class="form-group">
+                <label for="productStock">Stock</label>
+                <input type="number" id="productStock" required>
+              </div>
+              <div class="form-group">
+                <label for="productDescription">Descripción</label>
+                <textarea id="productDescription" rows="4"></textarea>
+              </div>
+              <div class="form-group">
+                <label for="productImage">Imagen</label>
+                <input type="file" id="productImage">
+                <div id="imagePreview"></div>
+              </div>
+              <button type="submit" class="btn-primary">Guardar</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- Otras secciones del panel de administración -->
+    </main>
+  </div>
+
+  <script src="js/admin.js"></script>
+</body>
+</html>

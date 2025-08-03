@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Composting - Productos</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="logo">
+        <img src="img/logo.png" alt="Composting">
+        <h1>Composting</h1>
+      </div>
+      <ul class="nav-links">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="products.html" class="active">Productos</a></li>
+        <li><a href="about.html">Nosotros</a></li>
+        <li><a href="contact.html">Contacto</a></li>
+        <li><a href="login.html" class="btn-login">Iniciar Sesión</a></li>
+        <li><a href="#" class="cart-icon"><i class="fas fa-shopping-cart"></i> <span id="cartCount">0</span></a></li>
+      </ul>
+      <div class="burger">
+        <i class="fas fa-bars"></i>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="products-hero">
+      <h1>Nuestros Productos</h1>
+      <p>Fertilizantes 100% orgánicos para todo tipo de plantas</p>
+    </section>
+
+    <section class="products-filter">
+      <div class="filter-container">
+        <div class="filter-group">
+          <label for="category">Categoría:</label>
+          <select id="category">
+            <option value="all">Todos</option>
+            <option value="compost">Composta</option>
+            <option value="humus">Humus</option>
+            <option value="fertilizer">Fertilizantes</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="price">Precio:</label>
+          <select id="price">
+            <option value="all">Todos</option>
+            <option value="0-15">$0 - $20 MXN</option>
+            <option value="16-35">$21 - $35 MXN</option>
+            <option value="36-50">$36 - $50 MXN</option>
+            <option value="50+">Más de $50 MXN</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="sort">Ordenar por:</label>
+          <select id="sort">
+            <option value="popular">Más populares</option>
+            <option value="price-low">Precio: menor a mayor</option>
+            <option value="price-high">Precio: mayor a menor</option>
+            <option value="newest">Más recientes</option>
+          </select>
+        </div>
+        <button class="btn-secondary" id="resetFilters">Limpiar filtros</button>
+      </div>
+    </section>
+
+    <section class="products-grid">
+      <div class="container">
+        <div class="products-container" id="productsContainer">
+          <!-- Productos se cargarán aquí con JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <section class="product-details hidden" id="productDetails">
+      <div class="details-container">
+        <button class="close-details" id="closeDetails">&times;</button>
+        <div class="details-image">
+          <img src="" alt="" id="detailImage">
+        </div>
+        <div class="details-info">
+          <h2 id="detailTitle"></h2>
+          <p class="detail-price" id="detailPrice"></p>
+          <p class="detail-description" id="detailDescription"></p>
+          <div class="detail-quantity">
+            <label for="quantity">Cantidad:</label>
+            <input type="number" id="quantity" min="1" value="1">
+          </div>
+          <button class="btn-primary" id="addToCartDetail">Agregar al carrito</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="cart-sidebar" id="cartSidebar">
+      <div class="cart-header">
+        <h3><i class="fas fa-shopping-cart"></i> Tu Carrito</h3>
+        <button class="close-cart" id="closeCart">&times;</button>
+      </div>
+      <div class="cart-items" id="cartItems">
+        <!-- Ítems del carrito -->
+      </div>
+      <div class="cart-total">
+        <p>Total: <span id="cartTotal">$0</span> MXN</p>
+      </div>
+      <button class="btn-primary" id="checkoutBtn">Proceder al pago</button>
+      <button class="btn-secondary" id="continueShopping">Seguir comprando</button>
+    </div>
+  </main>
+
+  <footer>
+    <!-- Mismo footer que index.html -->
+  </footer>
+
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    // Productos de ejemplo
+    const products = [
+      {
+        id: 1,
+        name: 'Composta 1kg',
+        price: 15,
+        category: 'compost',
+        description: 'Nuestra composta premium está elaborada con los mejores ingredientes orgánicos, perfecta para todo tipo de plantas. Mejora la estructura del suelo y proporciona nutrientes esenciales.',
+        image: 'img/compos.jpg',
+        rating: 4.8
+      },
+      {
+        id: 2,
+        name: 'Composta para Jardín 5kg',
+        price: 70,
+        category: 'compost',
+        description: 'Ideal para jardines domésticos, esta composta ayuda a mantener tus plantas saludables y vigorosas. Formulado especialmente para flores y arbustos.',
+        image: 'img/abon.jpg',
+        rating: 4.5
+      },
+      {
+        id: 3,
+        name: 'Humus de lombriz 1kg',
+        price: 36,
+        category: 'humus',
+        description: 'Producido por lombrices rojas californianas, este humus es rico en nutrientes y microorganismos beneficiosos para el suelo. Perfecto para huertos urbanos.',
+        image: 'img/humus.jpg',
+        rating: 4.9
+      },
+      {
+        id: 4,
+        name: 'Fertilizante Orgánico Líquido 1lt',
+        price: 25,
+        category: 'fertilizer',
+        description: 'Fertilizante líquido concentrado, fácil de aplicar y de rápida absorción. Ideal para plantas en maceta y cultivos hidropónicos.',
+        image: 'img/liquido.png',
+        rating: 4.7
+      },
+      {
+        id: 5,
+        name: 'Composta para Huerto 2kg',
+        price: 35,
+        category: 'compost',
+        description: 'Especialmente formulada para cultivos de hortalizas y hierbas aromáticas. Aumenta la productividad de tu huerto de forma natural.',
+        image:  'img/huerto.jpg',
+        rating: 4.6
+      },
+      {
+        id: 6,
+        name: 'Humus con Micorrizas 1kg',
+        price: 40,
+        category: 'humus',
+        description: 'Humus enriquecido con micorrizas que mejoran la absorción de nutrientes por las raíces. Excelente para trasplantes y árboles frutales.',
+        image: 'img/mico.jpg',
+        rating: 4.9
+      }
+    ];
+
+    // Variables del DOM
+    const productsContainer = document.getElementById('productsContainer');
+    const productDetails = document.getElementById('productDetails');
+    const cartSidebar = document.getElementById('cartSidebar');
+    const cartItems = document.getElementById('cartItems');
+    const cartTotal = document.getElementById('cartTotal');
+    const cartCount = document.getElementById('cartCount');
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+    // Mostrar productos
+    function renderProducts(productsToRender = products) {
+      productsContainer.innerHTML = '';
+      
+      productsToRender.forEach(product => {
+        const productCard = document.createElement('div');
+        productCard.className = 'product-card';
+        productCard.setAttribute('data-aos', 'fade-up');
+        productCard.innerHTML = `
+          <img src="${product.image}" alt="${product.name}" class="product-image">
+          <div class="product-info">
+            <h3>${product.name}</h3>
+            <div class="product-meta">
+              <span class="price">$${product.price} MXN</span>
+              <span class="rating"><i class="fas fa-star"></i> ${product.rating}</span>
+            </div>
+            <button class="btn-primary view-details" data-id="${product.id}">Ver detalles</button>
+          </div>
+        `;
+        productsContainer.appendChild(productCard);
+      });
+
+      // Event listeners para los botones de detalles
+      document.querySelectorAll('.view-details').forEach(button => {
+        button.addEventListener('click', showProductDetails);
+      });
+    }
+
+    // Mostrar detalles del producto
+
+  
+  function showProductDetails(e) {
+  const productId = parseInt(e.currentTarget.getAttribute('data-id'));
+  const product = products.find(p => p.id === productId);
+  
+  if (product) {
+    document.getElementById('detailImage').src = product.image;
+    document.getElementById('detailImage').alt = product.name;
+    document.getElementById('detailTitle').textContent = product.name;
+    document.getElementById('detailPrice').textContent = `$${product.price} MXN`;
+    document.getElementById('detailDescription').textContent = product.description;
+    document.getElementById('addToCartDetail').setAttribute('data-id', product.id);
+    
+    // Cambiar a display: flex en lugar de quitar la clase hidden
+    productDetails.style.display = 'flex';
+    document.body.style.overflow = 'hidden'; // Previene el scroll del body
+  }
+}
+// Cerrar detalles del producto
+document.getElementById('closeDetails').addEventListener('click', function(e) {
+  e.preventDefault();
+  e.stopPropagation();
+  productDetails.style.display = 'none';
+  document.body.style.overflow = 'auto'; // Restaura el scroll del body
+});
+
+// Cerrar haciendo clic fuera del modal
+productDetails.addEventListener('click', function(e) {
+  if (e.target === productDetails) {
+    productDetails.style.display = 'none';
+    document.body.style.overflow = 'auto';
+  }
+});
+
+// Cerrar con la tecla ESC
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape' && productDetails.style.display === 'flex') {
+    productDetails.style.display = 'none';
+    document.body.style.overflow = 'auto';
+  }
+});
+    // Filtrar productos
+    document.getElementById('category').addEventListener('change', filterProducts);
+    document.getElementById('price').addEventListener('change', filterProducts);
+    document.getElementById('sort').addEventListener('change', filterProducts);
+    document.getElementById('resetFilters').addEventListener('click', function() {
+      document.getElementById('category').value = 'all';
+      document.getElementById('price').value = 'all';
+      document.getElementById('sort').value = 'popular';
+      renderProducts();
+    });
+
+    function filterProducts() {
+      const category = document.getElementById('category').value;
+      const price = document.getElementById('price').value;
+      const sort = document.getElementById('sort').value;
+      
+      let filteredProducts = [...products];
+      
+      // Filtrar por categoría
+      if (category !== 'all') {
+        filteredProducts = filteredProducts.filter(p => p.category === category);
+      }
+      
+      // Filtrar por precio
+      if (price !== 'all') {
+        const [min, max] = price === '50+' ? [50, Infinity] : price.split('-').map(Number);
+        filteredProducts = filteredProducts.filter(p => p.price >= min && p.price <= max);
+      }
+      
+      // Ordenar
+      switch (sort) {
+        case 'price-low':
+          filteredProducts.sort((a, b) => a.price - b.price);
+          break;
+        case 'price-high':
+          filteredProducts.sort((a, b) => b.price - a.price);
+          break;
+        case 'newest':
+          filteredProducts.sort((a, b) => b.id - a.id);
+          break;
+        default: // popular
+          filteredProducts.sort((a, b) => b.rating - a.rating);
+      }
+      
+      renderProducts(filteredProducts);
+    }
+
+    // Carrito de compras
+    function updateCart() {
+      cartItems.innerHTML = '';
+      let total = 0;
+      
+      cart.forEach(item => {
+        const product = products.find(p => p.id === item.id);
+        if (product) {
+          total += product.price * item.quantity;
+          
+          const cartItem = document.createElement('div');
+          cartItem.className = 'cart-item';
+          cartItem.innerHTML = `
+            <img src="${product.image}" alt="${product.name}">
+            <div class="cart-item-info">
+              <h4>${product.name}</h4>
+              <p>$${product.price} x ${item.quantity}</p>
+              <button class="remove-item" data-id="${product.id}">Eliminar</button>
+            </div>
+          `;
+          cartItems.appendChild(cartItem);
+        }
+      });
+      
+      cartTotal.textContent = `$${total}`;
+      cartCount.textContent = cart.reduce((sum, item) => sum + item.quantity, 0);
+      localStorage.setItem('cart', JSON.stringify(cart));
+    }
+
+    // Abrir carrito
+    document.querySelector('.cart-icon').addEventListener('click', function(e) {
+      e.preventDefault();
+      cartSidebar.classList.add('active');
+    });
+
+    // Cerrar carrito
+    document.getElementById('closeCart').addEventListener('click', function() {
+      cartSidebar.classList.remove('active');
+    });
+
+    // Continuar comprando
+    document.getElementById('continueShopping').addEventListener('click', function() {
+      cartSidebar.classList.remove('active');
+    });
+
+    // Proceder al pago
+    document.getElementById('checkoutBtn').addEventListener('click', function() {
+      if (cart.length > 0) {
+        alert('Redirigiendo al proceso de pago...');
+        // En una implementación real, redirigiría a la página de checkout
+      } else {
+        alert('Tu carrito está vacío');
+      }
+    });
+
+    // Eliminar ítem del carrito
+    cartItems.addEventListener('click', function(e) {
+      if (e.target.classList.contains('remove-item')) {
+        const productId = parseInt(e.target.getAttribute('data-id'));
+        cart = cart.filter(item => item.id !== productId);
+        updateCart();
+      }
+    });
+
+    // Agregar al carrito desde detalles
+    document.getElementById('addToCartDetail').addEventListener('click', function() {
+      const productId = parseInt(this.getAttribute('data-id'));
+      const quantity = parseInt(document.getElementById('quantity').value) || 1;
+      
+      const existingItem = cart.find(item => item.id === productId);
+      if (existingItem) {
+        existingItem.quantity += quantity;
+      } else {
+        cart.push({ id: productId, quantity });
+      }
+      
+      updateCart();
+      productDetails.classList.add('hidden');
+      
+      // Mostrar notificación
+      const notification = document.createElement('div');
+      notification.className = 'notification';
+      notification.textContent = 'Producto agregado al carrito';
+      document.body.appendChild(notification);
+      
+      setTimeout(() => {
+        notification.classList.add('fade-out');
+        setTimeout(() => notification.remove(), 500);
+      }, 2000);
+    });
+
+    // Inicializar
+    AOS.init();
+    renderProducts();
+    updateCart();
+  </script>
+</body>
+</html>
